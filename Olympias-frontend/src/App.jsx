@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import TaskList from "./components/TaskList.jsx";
 import TaskItem from './components/TaskItem.jsx'
+import TaskForm from "./components/TaskForm.jsx"
 
 function App() {
 
@@ -15,21 +16,33 @@ function App() {
   ])
 
   function toggleDone(id) {
-  setTasks(prev => prev.map(p => (p.id === id ? { ...p, done: !p.done} : p)))
+    setTasks(prev => prev.map(p => (p.id === id ? { ...p, done: !p.done} : p)))
   }
   
   function onDelete(id) {
     setTasks(prev => prev.filter(p => (p.id !== id)))
   }
 
+  function addTask(title) {
+    const tid = crypto.randomUUID()
+    const newTask = {id : tid, title: title, done: false }
+    setTasks(prev => [...prev, newTask])
+  }
+
 
 
   return (
+    <div>
     <div>
     <h1>  Olympias </h1>
       {tasks.length ===0 ? <p> No tasks </p> :
       <TaskList tasks = {tasks} toggleDone={toggleDone} onDelete = {onDelete}/>
       }
+    </div>
+    <div>
+      <p id = "add"> Add a Task </p>
+      <TaskForm addTask = {addTask}/>
+    </div>
     </div>
   )
 }
