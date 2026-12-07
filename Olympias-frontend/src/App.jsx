@@ -15,6 +15,21 @@ function App() {
     {id : 3, title: 'Olympias', done: false}
   ])
 
+  const [filter, setFilter] = useState("all")
+
+  let filteredTasks = tasks
+
+  if (filter == "completed") {
+    filteredTasks = tasks.filter(task => task.done)
+  } else if (filter == "remaining") {
+    filteredTasks = tasks.filter(task => !task.done)
+  }
+
+
+  const total = tasks.length
+  const done = tasks.filter(task => task.done).length
+  const remaining = total - done
+
   function toggleDone(id) {
     setTasks(prev => prev.map(p => (p.id === id ? { ...p, done: !p.done} : p)))
   }
@@ -29,20 +44,34 @@ function App() {
     setTasks(prev => [...prev, newTask])
   }
 
+  function changeFilter(filter) {
+    setFilter(filter)
+  }
+
 
 
   return (
     <div>
+
     <div>
     <h1>  Olympias </h1>
-      {tasks.length ===0 ? <p> No tasks </p> :
-      <TaskList tasks = {tasks} toggleDone={toggleDone} onDelete = {onDelete}/>
+      {filteredTasks.length ===0 ? <p> No tasks </p> :
+      <TaskList tasks = {filteredTasks} toggleDone={toggleDone} onDelete = {onDelete} filter = {filter}/>
       }
     </div>
+
     <div>
-      <p id = "add"> Add a Task </p>
+      <p class = "pt"> Add a Task </p>
       <TaskForm addTask = {addTask}/>
     </div>
+
+    <div>
+      <p class = "pt"> Tasks remaining</p>
+      <p class = "pt"> {remaining} out of {total} </p>
+      <p class = "pt"> See Tasks: </p>
+      <button className = "filter" onClick = {() => changeFilter("all")}> All </button> <button className = "filter" onClick = {() => changeFilter("remaining")} > Active </button>  <button className = "filter" onClick = {() => changeFilter("completed")}> Completed </button> 
+    </div>
+
     </div>
   )
 }
