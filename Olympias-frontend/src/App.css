@@ -5,3 +5,7 @@
 body {
   background: #70a8e7;
 }
+
+.active {
+  text-decoration: line-through 2px #ef4444;
+}

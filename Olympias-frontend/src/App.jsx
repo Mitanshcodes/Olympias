@@ -19,9 +19,9 @@ function App() {
 
   let filteredTasks = tasks
 
-  if (filter == "completed") {
+  if (filter === "completed") {
     filteredTasks = tasks.filter(task => task.done)
-  } else if (filter == "remaining") {
+  } else if (filter === "remaining") {
     filteredTasks = tasks.filter(task => !task.done)
   }
 
@@ -55,21 +55,21 @@ function App() {
 
     <div>
     <h1>  Olympias </h1>
-      {filteredTasks.length ===0 ? <p> No tasks </p> :
+      {total ===0 ? <p> No tasks </p> :
       <TaskList tasks = {filteredTasks} toggleDone={toggleDone} onDelete = {onDelete} filter = {filter}/>
       }
     </div>
 
     <div>
-      <p class = "pt"> Add a Task </p>
+      <p className = "pt"> Add a Task </p>
       <TaskForm addTask = {addTask}/>
     </div>
 
     <div>
-      <p class = "pt"> Tasks remaining</p>
-      <p class = "pt"> {remaining} out of {total} </p>
-      <p class = "pt"> See Tasks: </p>
-      <button className = "filter" onClick = {() => changeFilter("all")}> All </button> <button className = "filter" onClick = {() => changeFilter("remaining")} > Active </button>  <button className = "filter" onClick = {() => changeFilter("completed")}> Completed </button> 
+      <p className = "pt"> Tasks remaining</p>
+      <p className = "pt"> {remaining} out of {total} </p>
+      <p className = "pt"> See Tasks: </p>
+      <button className = {filter==="all" ? "active" : "inactive"} onClick = {() => changeFilter("all")}> All </button> <button className = {filter==="remaining" ? "active" : "inactive"} onClick = {() => changeFilter("remaining")} > Active </button>  <button className = {filter==="completed" ? "active" : "inactive"}  onClick = {() => changeFilter("completed")}> Completed </button> 
     </div>
 
     </div>

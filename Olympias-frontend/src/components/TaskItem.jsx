@@ -1,4 +1,4 @@
-export default function TaskItem({id, title, checkbox, toggleDone, className, onDelete}) {
-    return <p className = {className}>  {title} <input type = "checkbox" checked = {checkbox} onChange={() => toggleDone(id)}/> 
-    <button type = "button" onClick={() => onDelete(id)}> Delete </button> </p> 
+export default function TaskItem({task, toggleDone, onDelete}) {
+    return <p className = {task.done ? 'task-done' : 'task-undone'}>  {task.title} <input type = "checkbox" checked = {task.done} onChange={() => toggleDone(task.id)}/> 
+    <button type = "button" onClick={() => onDelete(task.id)}> Delete </button> </p> 
 }
